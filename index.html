@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Seedha: property direct from owners</title>
+<meta name="claude:search" content="A property website for Islamabad and Rawalpindi where people browse homes and plots, filter by city and purpose, and add their own listing, with pages on how it works, safety, contact, privacy and terms. Clean green and white real estate marketplace design.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f3f7f5;--card:#fff;--ink:#102a23;--mute:#52685f;--line:#cbdad3;--green:#0b6b4f;--on:#fff;--sign:#ffd23f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0d1d18;--card:#152a23;--ink:#e8f3ee;--mute:#9fb8ad;--line:#2c483d;--green:#5fd0a8;--on:#06231a}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0d1d18;--card:#152a23;--ink:#e8f3ee;--mute:#9fb8ad;--line:#2c483d;--green:#5fd0a8;--on:#06231a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 'Bricolage Grotesque',system-ui,sans-serif}
+main{max-width:1000px;margin:auto;padding:20px}
+h1{font-size:clamp(2.2rem,7vw,4.2rem);line-height:1.02;margin:32px 0 12px;max-width:14ch}
+p{color:var(--mute);max-width:60ch}
+.bar,form{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+input,select,button{font:inherit;padding:12px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+button{background:var(--green);color:var(--on);border:0;font-weight:700;cursor:pointer}
+#list{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));margin:20px 0 48px}
+article{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+article h3{margin:10px 0 2px}.tag{background:var(--sign);color:#2b2200;padding:3px 10px;border-radius:4px;font-weight:700;font-size:.85rem}
+nav{display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 0}a{color:var(--green);font-weight:700}a[aria-current]{text-decoration-thickness:3px}section[hidden]{display:none}h2{margin-top:32px}footer{border-top:1px solid var(--line);padding-top:12px;margin-top:40px}textarea{font:inherit;padding:12px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink)}.price{font-size:1.5rem;font-weight:700;margin:8px 0}
+</style>
+</head>
+<body>
+<main>
+<strong>Seedha</strong>
+<nav><a href="#home">Home</a><a href="#properties">Properties</a><a href="#list-property">List property</a><a href="#how">How it works</a><a href="#safety">Safety</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+<section id="home">
+<h1>Deal directly with the owner.</h1>
+<p>Homes, plots and shops listed by the people who own them. Serving Islamabad and Rawalpindi.</p>
+<p><a href="#properties">Browse properties</a> or <a href="#list-property">list yours</a></p>
+</section>
+<section id="properties"><h1>Properties</h1>
+<div class="bar">
+<select id="city" aria-label="City"><option value="">All cities</option><option>Islamabad</option><option>Rawalpindi</option></select>
+<select id="kind" aria-label="Rent or sale"><option value="">Rent and sale</option><option>Rent</option><option>Sale</option></select>
+<input id="q" placeholder="Search area or property" aria-label="Search">
+</div>
+<div id="list"></div>
+</section>
+<section id="list-property"><h1>List your property</h1>
+<p>Sign in to add a listing. Your phone number will be visible to everyone.</p>
+<form id="auth"><input name="email" type="email" required placeholder="Email" aria-label="Email"><input name="password" type="password" required minlength="8" placeholder="Password (8+ characters)" aria-label="Password"><button value="in">Sign in</button><button value="up">Create account</button></form>
+<p><button id="out" hidden>Sign out</button></p>
+<form id="add" hidden>
+<input name="t" required placeholder="Title, e.g. 5 marla house" aria-label="Title">
+<input name="a" required placeholder="Area" aria-label="Area">
+<select name="c" aria-label="City"><option>Islamabad</option><option>Rawalpindi</option></select>
+<select name="k" aria-label="Rent or sale"><option>Rent</option><option>Sale</option></select>
+<input name="p" required type="number" min="1" placeholder="Price in Rs" aria-label="Price in rupees">
+<input name="n" required placeholder="Your phone number" aria-label="Phone number">
+<button>Add listing</button>
+</form>
+<p id="msg" role="status"></p></section>
+<section id="how"><h1>How it works</h1>
+<h2>For owners</h2><p>Add your property with its area, price and phone number. Interested people contact you directly.</p>
+<h2>For buyers and tenants</h2><p>Search by city, view the owner’s number, visit the property and agree the deal yourselves.</p></section>
+<section id="safety"><h1>Stay safe</h1>
+<p>Listings are not verified. Before paying any money:</p>
+<ul><li>Visit the property in person.</li><li>Match the owner’s ID with the ownership papers.</li><li>Check the record with the land authority or housing society.</li><li>Ask a property lawyer to review the agreement.</li></ul></section>
+<section id="about"><h1>About Seedha</h1><p>Seedha is a simple idea: owners and buyers should be able to talk to each other directly. We serve Islamabad and Rawalpindi.</p></section>
+<section id="contact"><h1>Contact us</h1><p>Email: <a href="mailto:professionalservices064@gmail.com">professionalservices064@gmail.com</a><br>WhatsApp: <a href="https://wa.me/923277697933">0327 7697933</a></p></section>
+<section id="privacy"><h1>Privacy</h1><p>Accounts and listings are stored with Supabase on servers in Mumbai, India. Listings, including your phone number, are public. You can delete your own listings. Your sign-in is kept in this browser. Contact us to delete your account.</p></section>
+<section id="terms"><h1>Terms</h1><p>Only list property you own or are authorised to offer. Listings are not verified. Deals are between the owner and the buyer.</p></section>
+<footer><nav><a href="#privacy">Privacy</a><a href="#terms">Terms</a></nav></footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const db=supabase.createClient('https://vknhhngclqbvijwfldey.supabase.co','sb_publishable_RDsVTcMPG0L83c4fP35OJA_nqvckBrX');
+const $=id=>document.getElementById(id);
+let rows=[],user=null,state='Loading properties…';
+function el(tag,text,cls){const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;return e}
+function draw(){
+const q=$('q').value.toLowerCase();
+const found=rows.filter(x=>(!$('city').value||x.city===$('city').value)&&(!$('kind').value||x.purpose===$('kind').value)&&(x.title+' '+x.area).toLowerCase().includes(q));
+$('list').replaceChildren(...found.map(x=>{
+const card=document.createElement('article');
+card.append(el('span','For '+x.purpose.toLowerCase(),'tag'),el('h3',x.title),el('div',x.area+', '+x.city),el('div','Rs '+Number(x.price).toLocaleString('en-PK')+(x.purpose==='Rent'?' a month':''),'price'));
+const b=el('button','Show owner’s number');b.onclick=()=>b.textContent=x.phone;card.append(b);
+if(user&&user.id===x.owner_id){const d=el('button','Delete my listing');d.style.marginTop='8px';d.onclick=async()=>{if(d.textContent!=='Tap again to delete'){d.textContent='Tap again to delete';return}const{error}=await db.from('listings').delete().eq('id',x.id);if(error)d.textContent='Could not delete. Try again.';else load()};card.append(d)}
+return card}));
+if(!found.length)$('list').append(el('p',state||'No properties found.'));
+}
+async function load(){const{data,error}=await db.from('listings').select('*').order('created_at',{ascending:false});rows=data||[];state=error?'Could not load properties. Refresh to try again.':'';draw()}
+db.auth.onAuthStateChange((e,session)=>{user=session?session.user:null;$('auth').hidden=!!user;$('add').hidden=$('out').hidden=!user;draw()});
+['city','kind','q'].forEach(i=>$(i).oninput=draw);
+$('auth').onsubmit=async e=>{e.preventDefault();const c=Object.fromEntries(new FormData(e.target));const up=e.submitter&&e.submitter.value==='up';
+const{data,error}=up?await db.auth.signUp({...c,options:{emailRedirectTo:location.origin+location.pathname}}):await db.auth.signInWithPassword(c);
+$('msg').textContent=error?error.message:(up&&!data.session?'Check your email to confirm your account, then sign in.':'Signed in.')};
+$('out').onclick=()=>db.auth.signOut();
+$('add').onsubmit=async e=>{e.preventDefault();const f=Object.fromEntries(new FormData(e.target));
+const{error}=await db.from('listings').insert({title:f.t,area:f.a,city:f.c,purpose:f.k,price:Number(f.p),phone:f.n});
+if(error){$('msg').textContent='Could not add: '+error.message;return}e.target.reset();$('msg').textContent='Listing added.';load()};
+load();
+function route(){const all=[...document.querySelectorAll('section')];const id=all.some(x=>x.id===location.hash.slice(1))?location.hash.slice(1):'home';all.forEach(x=>x.hidden=x.id!==id);document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0)}
+addEventListener('hashchange',route);route();
+</script>
+</body>
+</html>
